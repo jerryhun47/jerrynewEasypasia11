@@ -29,6 +29,7 @@ import {
   RewardsTileIcon,
   VouchersTileIcon,
   SeeAllTileIcon,
+  InstitutionLogo,
 } from './PayPakIcons';
 import { BottomTabId, ContactFavourite, SenderProfile, TransactionRecord } from '../types/wallet';
 
@@ -718,12 +719,15 @@ export function HomeScreen({
                     }}
                     className="w-full text-left p-3 rounded-xl bg-[#F7FAF8] border border-slate-100 flex items-start gap-3"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-[#00A859] shrink-0 mt-0.5" />
+                    <InstitutionLogo institution={tx.institution} className="w-8 h-8 shrink-0 mt-0.5 shadow-xs" />
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-[#1A1F24]">
+                      <div className="text-sm font-semibold text-[#1A1F24] truncate">
                         Sent Rs. {tx.amount.toFixed(2)} to {tx.receiverName}
                       </div>
-                      <div className="text-xs text-slate-500 mt-0.5">{tx.dateTime}</div>
+                      <div className="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
+                        {tx.institution?.name && <span className="text-[#00A859] font-medium">{tx.institution.name} ·</span>}
+                        <span>{tx.dateTime}</span>
+                      </div>
                     </div>
                   </button>
                 ))}

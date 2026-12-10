@@ -104,14 +104,18 @@ export function EnterAmountScreen({
             </h1>
             <p className="text-[14px] text-[#3B444E] mt-1 truncate">
               <span className="text-[#5E6873]">Pay To: </span>
-              <span className="font-medium text-[#1A1F24] tabular-nums">
-                {receiverName ? `${receiverName} · ${receiverAccount}` : receiverAccount}
+              <span className="font-bold text-[#1A1F24]">
+                {receiverName ? `${receiverName}` : 'Receiver'}
               </span>
             </p>
+            {institution?.name && (
+              <div className="text-[12px] font-semibold text-[#00A859] flex items-center gap-1.5 mt-0.5 truncate">
+                <span>{institution.name}</span>
+                {receiverAccount && <span className="text-slate-400 font-normal">· {receiverAccount}</span>}
+              </div>
+            )}
           </div>
-          <div className="w-12 h-12 rounded-full border border-[#E5E9EC] bg-white flex items-center justify-center shrink-0">
-            <InstitutionLogo institution={institution} className="w-8 h-8" />
-          </div>
+          <InstitutionLogo institution={institution} className="w-12 h-12 shadow-xs shrink-0" />
         </div>
       </div>
 

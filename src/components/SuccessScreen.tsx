@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Share2, FileText, Check } from 'lucide-react';
-import { PayPakLogoMark, InstitutionLogo } from './PayPakIcons';
+import { PayPakLogoMark, InstitutionLogo, SuccessMedallion } from './PayPakIcons';
 import { TransactionRecord } from '../types/wallet';
 import { playSuccessChime } from '../utils/soundEffects';
 
@@ -59,9 +59,9 @@ export function SuccessScreen({
   };
 
   return (
-    <div className="relative flex flex-col h-full overflow-hidden bg-gradient-to-b from-[#CCF5DE] via-[#ECFAF2] to-white text-[#1A1F24]">
+    <div className="relative flex flex-col h-full overflow-hidden bg-gradient-to-b from-[#D4F5E5] via-[#E4F8EE] to-[#F7FCFA] text-[#1A1F24]">
       {/* Center Content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-4 text-center min-h-0">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-6 text-center min-h-0">
         {/* Focused Medallion Container above Amount */}
         <div className="relative w-52 h-44 flex items-center justify-center perspective-800 shrink-0">
           {/* Paper plane flying off right during flip */}
@@ -129,15 +129,15 @@ export function SuccessScreen({
             </div>
           ) : (
             <img
-              src="/assets/aistudio/success_badge_transparent.png"
-              alt="Transaction Successful"
-              className="w-40 h-40 object-contain select-none animate-ticks-burst drop-shadow-[0_8px_18px_rgba(0,168,89,0.12)]"
+              src="/assets/aistudio/success_coin_transparent.png"
+              alt="Success Coin"
+              className="w-44 h-44 object-contain select-none animate-ticks-burst drop-shadow-[0_12px_28px_rgba(0,168,89,0.2)]"
               draggable={false}
             />
           )}
         </div>
 
-        <div className="mt-2 text-[34px] font-bold tracking-tight text-[#1E242B] tabular-nums">
+        <div className="mt-3 text-[34px] font-semibold tracking-tight text-[#1E242B] tabular-nums">
           Rs. {formattedAmount}
         </div>
 
@@ -145,14 +145,14 @@ export function SuccessScreen({
           Successfully Sent to
         </div>
 
-        <div className="mt-6 w-16 h-16 rounded-full bg-white shadow-[0_2px_12px_rgba(15,23,42,0.06)] flex items-center justify-center shrink-0">
-          <InstitutionLogo institution={transaction.institution} className="w-10 h-10" />
+        <div className="mt-5 w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+          <InstitutionLogo institution={transaction.institution} className="w-15 h-15" />
         </div>
 
-        <div className="mt-3.5 text-[19px] font-bold text-[#1E242B]">
+        <div className="mt-3 text-[18px] font-semibold text-[#1E242B]">
           {transaction.receiverName}
         </div>
-        <div className="mt-1 text-[16px] font-normal text-[#3B444E] tabular-nums">
+        <div className="mt-1 text-[15px] font-medium text-[#5A6470] tabular-nums">
           {transaction.receiverAccount}
         </div>
       </div>
@@ -166,11 +166,11 @@ export function SuccessScreen({
       )}
 
       {/* Bottom Action Row */}
-      <div className="px-5 pb-6 pt-3 flex items-center gap-3 bg-white shrink-0">
+      <div className="px-5 pb-6 pt-3 flex items-center gap-3 bg-white/80 backdrop-blur-sm shrink-0">
         <button
           type="button"
           onClick={onBackToHome}
-          className="flex-1 h-[48px] rounded-full border-[1.5px] border-[#00A859] bg-white hover:bg-[#F2FAF5] text-[#1E242B] text-[15px] font-semibold transition-colors"
+          className="flex-1 h-[48px] rounded-full border-[1.5px] border-[#00A859] bg-white hover:bg-[#F2FAF5] text-[#1E242B] text-[15px] font-bold transition-colors"
         >
           Back to home
         </button>

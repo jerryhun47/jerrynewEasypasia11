@@ -319,70 +319,186 @@ export function RaastMethodIcon({ className = 'w-9 h-9' }: { className?: string 
   );
 }
 
+export const BANK_LOGO_MAP: Record<string, string> = {
+  meezan: '/assets/banks/meezan_bank.png',
+  hbl: '/assets/banks/habib_bank_limited.png',
+  'habib bank limited': '/assets/banks/habib_bank_limited.png',
+  ubl: '/assets/banks/united_bank_limited.png',
+  'united bank': '/assets/banks/united_bank_limited.png',
+  alfalah: '/assets/banks/bank_alfalah.png',
+  'bank alfalah': '/assets/banks/bank_alfalah.png',
+  allied: '/assets/banks/allied_bank.png',
+  abl: '/assets/banks/allied_bank.png',
+  faysal: '/assets/banks/faysal_bank.png',
+  fbl: '/assets/banks/faysal_bank.png',
+  'standard chartered': '/assets/banks/standard_chartered.png',
+  scb: '/assets/banks/standard_chartered.png',
+  'mcb islamic': '/assets/banks/mcb_islamic_bank.png',
+  'mcb funds': '/assets/banks/mcb_funds.png',
+  mcb: '/assets/banks/mcb_bank.png',
+  nbp: '/assets/banks/national_bank_pakistan.png',
+  'national bank': '/assets/banks/national_bank_pakistan.png',
+  'bank al habib': '/assets/banks/bank_al_habib.png',
+  'habib metropolitan': '/assets/banks/habib_metropolitan_bank.png',
+  'habib bank': '/assets/banks/habib_bank.png',
+  askari: '/assets/banks/askari_bank.png',
+  islami: '/assets/banks/bank_islami.png',
+  'bank islami': '/assets/banks/bank_islami.png',
+  'dubai islamic': '/assets/banks/dubai_islamic_bank.png',
+  dib: '/assets/banks/dubai_islamic_bank.png',
+  soneri: '/assets/banks/soneri_bank.png',
+  sindh: '/assets/banks/sindh_bank.png',
+  samba: '/assets/banks/samba_bank.png',
+  silk: '/assets/banks/silk_bank.png',
+  'u microfinance': '/assets/banks/u_microfinance_bank.png',
+  'u bank': '/assets/banks/u_microfinance_bank.png',
+  'first women': '/assets/banks/first_women_bank.png',
+  fwb: '/assets/banks/first_women_bank.png',
+  zindigi: '/assets/banks/js_bank.png',
+  'js bank': '/assets/banks/js_bank.png',
+  khushhali: '/assets/banks/khushhali_bank.png',
+  apna: '/assets/banks/apna_microfinance.png',
+  abhi: '/assets/banks/abhi_bank.png',
+  alfa: '/assets/banks/alfa_pay.png',
+  digitt: '/assets/banks/digitt.png',
+  firstpay: '/assets/banks/firstpay.png',
+  konnect: '/assets/banks/hbl_konnect.png',
+  'hbl konnect': '/assets/banks/hbl_konnect.png',
+  punjab: '/assets/banks/bank_of_punjab.png',
+  bop: '/assets/banks/bank_of_punjab.png',
+  khyber: '/assets/banks/bank_of_khyber.png',
+  bok: '/assets/banks/bank_of_khyber.png',
+  burj: '/assets/banks/burj_bank.png',
+  cdns: '/assets/banks/cdns.png',
+  citi: '/assets/banks/citi_bank.png',
+  halan: '/assets/banks/halan_microfinance.png',
+  hubpay: '/assets/banks/hubpay.png',
+  hugo: '/assets/banks/hugobank.png',
+  hugobank: '/assets/banks/hugobank.png',
+  icbc: '/assets/banks/icbc.png',
+  kasb: '/assets/banks/kasb_bank.png',
+  lolc: '/assets/banks/lolc_microfinance.png',
+  lcicrofinance: '/assets/banks/lolc_microfinance.png',
+  mashreq: '/assets/banks/mashreq_bank.png',
+  mobilink: '/assets/banks/mobilink_bank.png',
+  mmbl: '/assets/banks/mobilink_bank.png',
+  nib: '/assets/banks/nib_bank.png',
+  nrsp: '/assets/banks/nrsp_bank.png',
+  'nrsp fori cash': '/assets/banks/nrsp_bank_fori_cash.png',
+  onezapp: '/assets/banks/onezapp.png',
+  'punjab provincial': '/assets/banks/punjab_provincial_bank.png',
+  ppcbl: '/assets/banks/punjab_provincial_bank.png',
+  raqami: '/assets/banks/raqami_digital_bank.png',
+  yap: '/assets/banks/yap.png',
+  ztbl: '/assets/banks/ztbl.png',
+  makramah: '/assets/banks/bank_makramah.png',
+  aik: '/assets/banks/aik_digital.png',
+  baraka: '/assets/banks/al_baraka_bank.png',
+  malll: '/assets/banks/malll_bank.png',
+  zataian: '/assets/banks/zataian_bank.png',
+  easypaisa: '/assets/aistudio/Refined_Charcoal_and_Green_E-Mark_4a68c0fa.webp',
+  jazzcash: '/assets/banks/jazzcash.png',
+  jazz: '/assets/banks/jazzcash.png',
+  nayapay: '/assets/banks/nayapay.png',
+  sadapay: '/assets/banks/sadapay.png',
+  opay: '/assets/banks/opay.png',
+  upaisa: '/assets/banks/upaisa.png',
+  paymax: '/assets/banks/paymax.png',
+  payvay: '/assets/banks/payvay.png',
+  rupin: '/assets/banks/rupin.png',
+  simsim: '/assets/banks/simsim.png',
+  keenu: '/assets/banks/keenu.png',
+  payinay: '/assets/banks/payinay.png',
+  simpay: '/assets/banks/simpay.png',
+};
+
+export function getInstitutionLogoUrl(name?: string): string | undefined {
+  if (!name) return undefined;
+  const lower = name.toLowerCase().trim();
+  if (BANK_LOGO_MAP[lower]) return BANK_LOGO_MAP[lower];
+  for (const [key, url] of Object.entries(BANK_LOGO_MAP)) {
+    if (lower.includes(key)) return url;
+  }
+  return undefined;
+}
+
 export const PAKISTAN_BANKS: InstitutionInfo[] = [
-  { name: 'Meezan Bank', type: 'bank', logoText: 'MB', logoBg: '#EAF3EF', logoColor: '#0A6337' },
-  { name: 'Habib Bank Limited (HBL)', type: 'bank', logoText: 'HBL', logoBg: '#EBF3FB', logoColor: '#0066B3' },
-  { name: 'United Bank Limited (UBL)', type: 'bank', logoText: 'UBL', logoBg: '#EAF2F8', logoColor: '#004C97' },
-  { name: 'Bank Alfalah', type: 'bank', logoText: 'BA', logoBg: '#FDF2F2', logoColor: '#E31B23' },
-  { name: 'Allied Bank Limited', type: 'bank', logoText: 'ABL', logoBg: '#FFF8EB', logoColor: '#F58220' },
-  { name: 'Faysal Bank Limited', type: 'bank', logoText: 'FBL', logoBg: '#EAEFF8', logoColor: '#002B49' },
-  { name: 'Standard Chartered Bank', type: 'bank', logoText: 'SCB', logoBg: '#FDF2F2', logoColor: '#0072CE' },
-  { name: 'MCB Bank Limited', type: 'bank', logoText: 'MCB', logoBg: '#EAF3EF', logoColor: '#00833D' },
-  { name: 'National Bank of Pakistan (NBP)', type: 'bank', logoText: 'NBP', logoBg: '#EAF3EF', logoColor: '#006838' },
-  { name: 'Bank Al Habib', type: 'bank', logoText: 'BAH', logoBg: '#FFF9E6', logoColor: '#006535' },
-  { name: 'Askari Commercial Bank', type: 'bank', logoText: 'AKBL', logoBg: '#EBF4F8', logoColor: '#00539F' },
-  { name: 'Bank Islami Pakistan', type: 'bank', logoText: 'BIP', logoBg: '#EAF3EF', logoColor: '#0C6E3D' },
-  { name: 'Dubai Islamic Bank', type: 'bank', logoText: 'DIB', logoBg: '#EAF3EF', logoColor: '#007A3D' },
-  { name: 'Soneri Bank Limited', type: 'bank', logoText: 'SBL', logoBg: '#F5F5F5', logoColor: '#333333' },
-  { name: 'Sindh Bank', type: 'bank', logoText: 'SB', logoBg: '#EBF3F9', logoColor: '#004A8F' },
-  { name: 'Samba Bank', type: 'bank', logoText: 'SAMBA', logoBg: '#EAF0F8', logoColor: '#003366' },
-  { name: 'Silk Bank', type: 'bank', logoText: 'SILK', logoBg: '#FDF2F2', logoColor: '#ED1C24' },
-  { name: 'U Microfinance Bank', type: 'bank', logoText: 'UB', logoBg: '#EBF5F9', logoColor: '#00A3E0' },
-  { name: 'First Women Bank', type: 'bank', logoText: 'FWB', logoBg: '#FDF2F6', logoColor: '#C2185B' },
-  { name: 'JS Bank Zindigi', type: 'bank', logoText: 'JS', logoBg: '#FFF9E6', logoColor: '#FFB81C' },
-  { name: 'Khushhali Microfinance Bank', type: 'bank', logoText: 'KMB', logoBg: '#EAF5EF', logoColor: '#009688' },
-  { name: 'Apna Microfinance Bank', type: 'bank', logoText: 'AMB', logoBg: '#EAF3EF', logoColor: '#4CAF50' },
-  { name: 'ABHI Microfinance Bank', type: 'bank', logoText: 'ABHI', logoBg: '#EAF3EF', logoColor: '#111827' },
-  { name: 'Alfa Pay', type: 'bank', logoText: 'Alfa', logoBg: '#FDF2F2', logoColor: '#E31B23' },
-  { name: 'Digitt', type: 'bank', logoText: 'Digitt', logoBg: '#E6F9EE', logoColor: '#00A859' },
-  { name: 'FirstPay', type: 'bank', logoText: '1stPay', logoBg: '#1F242C', logoColor: '#F2C94C' },
-  { name: 'HBL Konnect', type: 'bank', logoText: 'Konnect', logoBg: '#EAF3EF', logoColor: '#00A859' },
-  { name: 'Bank of Punjab (BOP)', type: 'bank', logoText: 'BOP', logoBg: '#EAF3EF', logoColor: '#006633' },
-  { name: 'Bank of Khyber', type: 'bank', logoText: 'BOK', logoBg: '#EBF3FB', logoColor: '#003366' },
-  { name: 'Burj Bank Limited', type: 'bank', logoText: 'BURJ', logoBg: '#FFF8E1', logoColor: '#F57F17' },
-  { name: 'CDNS', type: 'bank', logoText: 'CDNS', logoBg: '#EAF5EF', logoColor: '#2E7D32' },
-  { name: 'Citi Bank', type: 'bank', logoText: 'CITI', logoBg: '#E3F2FD', logoColor: '#1565C0' },
-  { name: 'Halan Microfinance Bank', type: 'bank', logoText: 'Halan', logoBg: '#E8F5E9', logoColor: '#388E3C' },
-  { name: 'Hubpay', type: 'bank', logoText: 'Hub', logoBg: '#EFEBE9', logoColor: '#4E342E' },
-  { name: 'HugoBank Limited', type: 'bank', logoText: 'Hugo', logoBg: '#EDE7F6', logoColor: '#512DA8' },
-  { name: 'ICBC', type: 'bank', logoText: 'ICBC', logoBg: '#FFEBEE', logoColor: '#C62828' },
-  { name: 'KASB Bank', type: 'bank', logoText: 'KASB', logoBg: '#E8F5E9', logoColor: '#2E7D32' },
-  { name: 'LOLC Microfinance Bank', type: 'bank', logoText: 'LOLC', logoBg: '#E3F2FD', logoColor: '#1976D2' },
-  { name: 'MCB Islamic Bank', type: 'bank', logoText: 'MCBI', logoBg: '#E8F5E9', logoColor: '#388E3C' },
-  { name: 'Mashreq Bank Pakistan', type: 'bank', logoText: 'Mash', logoBg: '#FFF3E0', logoColor: '#EF6C00' },
-  { name: 'Mobilink Microfinance Bank', type: 'bank', logoText: 'MMBL', logoBg: '#FFEBEE', logoColor: '#D32F2F' },
-  { name: 'NIB Bank', type: 'bank', logoText: 'NIB', logoBg: '#FFF3E0', logoColor: '#E65100' },
-  { name: 'NRSP Bank Fori Cash', type: 'bank', logoText: 'NRSP', logoBg: '#F1F8E9', logoColor: '#558B2F' },
-  { name: 'OneZapp', type: 'bank', logoText: '1Z', logoBg: '#FFFDE7', logoColor: '#FBC02D' },
-  { name: 'Punjab Provincial Cooperative Bank', type: 'bank', logoText: 'PPCBL', logoBg: '#E8F5E9', logoColor: '#2E7D32' },
-  { name: 'Raqami Islamic Digital Bank', type: 'bank', logoText: 'Raq', logoBg: '#EDE7F6', logoColor: '#5E35B1' },
-  { name: 'YAP', type: 'bank', logoText: 'YAP', logoBg: '#EDE7F6', logoColor: '#7C4DFF' },
-  { name: 'ZTBL', type: 'bank', logoText: 'ZTBL', logoBg: '#FFFDE7', logoColor: '#F57F17' },
+  { name: 'Meezan Bank', type: 'bank', imageUrl: '/assets/banks/meezan_bank.png', logoText: 'MB' },
+  { name: 'Habib Bank Limited (HBL)', type: 'bank', imageUrl: '/assets/banks/habib_bank_limited.png', logoText: 'HBL' },
+  { name: 'United Bank Limited (UBL)', type: 'bank', imageUrl: '/assets/banks/united_bank_limited.png', logoText: 'UBL' },
+  { name: 'Bank Alfalah', type: 'bank', imageUrl: '/assets/banks/bank_alfalah.png', logoText: 'BA' },
+  { name: 'Allied Bank Limited', type: 'bank', imageUrl: '/assets/banks/allied_bank.png', logoText: 'ABL' },
+  { name: 'Faysal Bank Limited', type: 'bank', imageUrl: '/assets/banks/faysal_bank.png', logoText: 'FBL' },
+  { name: 'Standard Chartered Bank', type: 'bank', imageUrl: '/assets/banks/standard_chartered.png', logoText: 'SCB' },
+  { name: 'MCB Bank Limited', type: 'bank', imageUrl: '/assets/banks/mcb_bank.png', logoText: 'MCB' },
+  { name: 'National Bank of Pakistan (NBP)', type: 'bank', imageUrl: '/assets/banks/national_bank_pakistan.png', logoText: 'NBP' },
+  { name: 'Bank Al Habib', type: 'bank', imageUrl: '/assets/banks/bank_al_habib.png', logoText: 'BAH' },
+  { name: 'Askari Commercial Bank', type: 'bank', imageUrl: '/assets/banks/askari_bank.png', logoText: 'AKBL' },
+  { name: 'Bank Islami Pakistan', type: 'bank', imageUrl: '/assets/banks/bank_islami.png', logoText: 'BIP' },
+  { name: 'Dubai Islamic Bank', type: 'bank', imageUrl: '/assets/banks/dubai_islamic_bank.png', logoText: 'DIB' },
+  { name: 'Soneri Bank Limited', type: 'bank', imageUrl: '/assets/banks/soneri_bank.png', logoText: 'SBL' },
+  { name: 'Sindh Bank', type: 'bank', imageUrl: '/assets/banks/sindh_bank.png', logoText: 'SB' },
+  { name: 'Samba Bank', type: 'bank', imageUrl: '/assets/banks/samba_bank.png', logoText: 'SAMBA' },
+  { name: 'Silk Bank', type: 'bank', imageUrl: '/assets/banks/silk_bank.png', logoText: 'SILK' },
+  { name: 'U Microfinance Bank', type: 'bank', imageUrl: '/assets/banks/u_microfinance_bank.png', logoText: 'UB' },
+  { name: 'First Women Bank', type: 'bank', imageUrl: '/assets/banks/first_women_bank.png', logoText: 'FWB' },
+  { name: 'JS Bank Zindigi', type: 'bank', imageUrl: '/assets/banks/js_bank.png', logoText: 'JS' },
+  { name: 'Khushhali Microfinance Bank', type: 'bank', imageUrl: '/assets/banks/khushhali_bank.png', logoText: 'KMB' },
+  { name: 'Apna Microfinance Bank', type: 'bank', imageUrl: '/assets/banks/apna_microfinance.png', logoText: 'AMB' },
+  { name: 'ABHI Microfinance Bank', type: 'bank', imageUrl: '/assets/banks/abhi_bank.png', logoText: 'ABHI' },
+  { name: 'Alfa Pay', type: 'bank', imageUrl: '/assets/banks/alfa_pay.png', logoText: 'Alfa' },
+  { name: 'Digitt', type: 'bank', imageUrl: '/assets/banks/digitt.png', logoText: 'Digitt' },
+  { name: 'FirstPay', type: 'bank', imageUrl: '/assets/banks/firstpay.png', logoText: '1stPay' },
+  { name: 'HBL Konnect', type: 'bank', imageUrl: '/assets/banks/hbl_konnect.png', logoText: 'Konnect' },
+  { name: 'Bank of Punjab (BOP)', type: 'bank', imageUrl: '/assets/banks/bank_of_punjab.png', logoText: 'BOP' },
+  { name: 'Bank of Khyber', type: 'bank', imageUrl: '/assets/banks/bank_of_khyber.png', logoText: 'BOK' },
+  { name: 'Burj Bank Limited', type: 'bank', imageUrl: '/assets/banks/burj_bank.png', logoText: 'BURJ' },
+  { name: 'CDNS', type: 'bank', imageUrl: '/assets/banks/cdns.png', logoText: 'CDNS' },
+  { name: 'Citi Bank', type: 'bank', imageUrl: '/assets/banks/citi_bank.png', logoText: 'CITI' },
+  { name: 'Habib Metropolitan Bank', type: 'bank', imageUrl: '/assets/banks/habib_metropolitan_bank.png', logoText: 'HMB' },
+  { name: 'Halan Microfinance Bank', type: 'bank', imageUrl: '/assets/banks/halan_microfinance.png', logoText: 'Halan' },
+  { name: 'Hubpay', type: 'bank', imageUrl: '/assets/banks/hubpay.png', logoText: 'Hub' },
+  { name: 'HugoBank Limited', type: 'bank', imageUrl: '/assets/banks/hugobank.png', logoText: 'Hugo' },
+  { name: 'ICBC', type: 'bank', imageUrl: '/assets/banks/icbc.png', logoText: 'ICBC' },
+  { name: 'KASB Bank', type: 'bank', imageUrl: '/assets/banks/kasb_bank.png', logoText: 'KASB' },
+  { name: 'LOLC Microfinance Bank', type: 'bank', imageUrl: '/assets/banks/lolc_microfinance.png', logoText: 'LOLC' },
+  { name: 'MCB Islamic Bank', type: 'bank', imageUrl: '/assets/banks/mcb_islamic_bank.png', logoText: 'MCBI' },
+  { name: 'MCB Funds', type: 'bank', imageUrl: '/assets/banks/mcb_funds.png', logoText: 'Funds' },
+  { name: 'Mashreq Bank Pakistan', type: 'bank', imageUrl: '/assets/banks/mashreq_bank.png', logoText: 'Mash' },
+  { name: 'Mobilink Microfinance Bank', type: 'bank', imageUrl: '/assets/banks/mobilink_bank.png', logoText: 'MMBL' },
+  { name: 'NIB Bank', type: 'bank', imageUrl: '/assets/banks/nib_bank.png', logoText: 'NIB' },
+  { name: 'NRSP Bank Fori Cash', type: 'bank', imageUrl: '/assets/banks/nrsp_bank_fori_cash.png', logoText: 'NRSP' },
+  { name: 'OneZapp', type: 'bank', imageUrl: '/assets/banks/onezapp.png', logoText: '1Z' },
+  { name: 'Punjab Provincial Cooperative Bank', type: 'bank', imageUrl: '/assets/banks/punjab_provincial_bank.png', logoText: 'PPCBL' },
+  { name: 'Raqami Islamic Digital Bank', type: 'bank', imageUrl: '/assets/banks/raqami_digital_bank.png', logoText: 'Raq' },
+  { name: 'Bank Makramah', type: 'bank', imageUrl: '/assets/banks/bank_makramah.png', logoText: 'BML' },
+  { name: 'Aik Digital', type: 'bank', imageUrl: '/assets/banks/aik_digital.png', logoText: 'Aik' },
+  { name: 'Al Baraka Islamic Bank', type: 'bank', imageUrl: '/assets/banks/al_baraka_bank.png', logoText: 'ABIB' },
+  { name: 'Malll Bank', type: 'bank', imageUrl: '/assets/banks/malll_bank.png', logoText: 'Malll' },
+  { name: 'Zataian Bank', type: 'bank', imageUrl: '/assets/banks/zataian_bank.png', logoText: 'ZD' },
+  { name: 'YAP', type: 'bank', imageUrl: '/assets/banks/yap.png', logoText: 'YAP' },
+  { name: 'ZTBL', type: 'bank', imageUrl: '/assets/banks/ztbl.png', logoText: 'ZTBL' },
 ];
 
 export const PAKISTAN_WALLETS: InstitutionInfo[] = [
-  { name: 'Easypaisa', type: 'easypaisa', imageUrl: '/assets/aistudio/Refined_Charcoal_and_Green_E-Mark_4a68c0fa.webp' },
-  { name: 'JazzCash', type: 'wallet', logoText: 'JC', logoBg: '#FFF9E6', logoColor: '#FFCC00' },
-  { name: 'NayaPay', type: 'wallet', logoText: 'NP', logoBg: '#FFF0EC', logoColor: '#FF5722' },
-  { name: 'SadaPay', type: 'wallet', logoText: 'SP', logoBg: '#E8F8F9', logoColor: '#00BCD4' },
-  { name: 'OPay', type: 'wallet', logoText: 'OPay', logoBg: '#E6F9EE', logoColor: '#00A859' },
-  { name: 'Upaisa', type: 'wallet', logoText: 'Up', logoBg: '#FFF3E0', logoColor: '#FF9800' },
-  { name: 'Paymax', type: 'wallet', logoText: 'Max', logoBg: '#E8F8F0', logoColor: '#4CAF50' },
-  { name: 'Payvav', type: 'wallet', logoText: 'Pwv', logoBg: '#FDF2F2', logoColor: '#D32F2F' },
-  { name: 'Rupin', type: 'wallet', logoText: 'Rup', logoBg: '#F4F5F7', logoColor: '#111827' },
-  { name: 'SimSim', type: 'wallet', logoText: 'Sim', logoBg: '#FDF2F2', logoColor: '#C62828' },
-  { name: 'KEENU', type: 'wallet', logoText: 'Keenu', logoBg: '#1F242C', logoColor: '#FFFFFF' },
-  { name: 'OneZapp', type: 'wallet', logoText: '1Z', logoBg: '#FFFDE7', logoColor: '#FBC02D' },
+  { name: 'Easypaisa', type: 'easypaisa', imageUrl: '/assets/aistudio/Refined_Charcoal_and_Green_E-Mark_4a68c0fa.webp', logoText: 'EP' },
+  { name: 'JazzCash', type: 'wallet', imageUrl: '/assets/banks/jazzcash.png', logoText: 'JC' },
+  { name: 'NayaPay', type: 'wallet', imageUrl: '/assets/banks/nayapay.png', logoText: 'NP' },
+  { name: 'SadaPay', type: 'wallet', imageUrl: '/assets/banks/sadapay.png', logoText: 'SP' },
+  { name: 'OPay', type: 'wallet', imageUrl: '/assets/banks/opay.png', logoText: 'OPay' },
+  { name: 'Upaisa', type: 'wallet', imageUrl: '/assets/banks/upaisa.png', logoText: 'Up' },
+  { name: 'Paymax', type: 'wallet', imageUrl: '/assets/banks/paymax.png', logoText: 'Max' },
+  { name: 'Payvay', type: 'wallet', imageUrl: '/assets/banks/payvay.png', logoText: 'Pwv' },
+  { name: 'Rupin', type: 'wallet', imageUrl: '/assets/banks/rupin.png', logoText: 'Rup' },
+  { name: 'SimSim', type: 'wallet', imageUrl: '/assets/banks/simsim.png', logoText: 'Sim' },
+  { name: 'KEENU', type: 'wallet', imageUrl: '/assets/banks/keenu.png', logoText: 'Keenu' },
+  { name: 'OneZapp', type: 'wallet', imageUrl: '/assets/banks/onezapp.png', logoText: '1Z' },
+  { name: 'Payinay', type: 'wallet', imageUrl: '/assets/banks/payinay.png', logoText: 'Payin' },
+  { name: 'Simpay', type: 'wallet', imageUrl: '/assets/banks/simpay.png', logoText: 'Simpay' },
+  { name: 'YAP Wallet', type: 'wallet', imageUrl: '/assets/banks/yap.png', logoText: 'YAP' },
+  { name: 'FirstPay Wallet', type: 'wallet', imageUrl: '/assets/banks/firstpay.png', logoText: '1stPay' },
+  { name: 'Alfa Pay Wallet', type: 'wallet', imageUrl: '/assets/banks/alfa_pay.png', logoText: 'Alfa' },
+  { name: 'HBL Konnect', type: 'wallet', imageUrl: '/assets/banks/hbl_konnect.png', logoText: 'Konnect' },
 ];
 
 export function InstitutionLogo({
@@ -395,18 +511,27 @@ export function InstitutionLogo({
   if (!institution) {
     return <PayPakLogoMark className={className} />;
   }
-  if (institution.imageUrl) {
+
+  const logoUrl = institution.imageUrl || getInstitutionLogoUrl(institution.name);
+
+  if (logoUrl) {
     return (
-      <img
-        src={institution.imageUrl}
-        alt={institution.name}
-        className={`${className} object-contain rounded-full`}
-      />
+      <div
+        className={`${className} rounded-full overflow-hidden bg-white shadow-xs border border-slate-200/90 flex items-center justify-center shrink-0 p-0.5`}
+      >
+        <img
+          src={logoUrl}
+          alt={institution.name}
+          className="w-full h-full object-cover rounded-full"
+          loading="lazy"
+        />
+      </div>
     );
   }
+
   return (
     <div
-      className={`${className} rounded-full flex items-center justify-center text-xs font-bold shrink-0 shadow-sm`}
+      className={`${className} rounded-full flex items-center justify-center text-xs font-bold shrink-0 shadow-sm border border-slate-200`}
       style={{
         backgroundColor: institution.logoBg || '#EAEFF8',
         color: institution.logoColor || '#00A859',

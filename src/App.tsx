@@ -8,7 +8,7 @@ import { ConfirmScreen } from './components/ConfirmScreen';
 import { SendingScreen } from './components/SendingScreen';
 import { SuccessScreen } from './components/SuccessScreen';
 import { ReceiptScreen } from './components/ReceiptScreen';
-import { PayPakLogoMark } from './components/PayPakIcons';
+import { PayPakLogoMark, InstitutionLogo } from './components/PayPakIcons';
 import {
   BottomTabId,
   ContactFavourite,
@@ -369,7 +369,13 @@ export default function App() {
           )}
 
           {screen === 'sending' && (
-            <SendingScreen onComplete={() => setScreen('success')} />
+            <SendingScreen
+              institution={draft.institution}
+              receiverName={draft.receiverName}
+              receiverAccount={draft.receiverAccount}
+              amount={parseFloat(draft.amountStr || '0')}
+              onComplete={() => setScreen('success')}
+            />
           )}
 
           {screen === 'success' && activeTransaction && (
@@ -466,7 +472,7 @@ export default function App() {
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-2xl bg-[#F4FBF6] border border-[#D4EEDB] p-4">
               <div className="text-xs font-medium text-slate-500">Available Balance</div>
-              <div className="mt-1 text-2xl font-extrabold text-[#1A1F24] tabular-nums">
+              <div className="mt-1 text-2xl font-bold text-[#1A1F24] tabular-nums">
                 Rs. {balance.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
               <button
@@ -529,9 +535,7 @@ export default function App() {
                     className="w-full px-4 py-3 flex items-center justify-between hover:bg-[#F7FBF8] transition-colors text-left"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-[#E8F9EF] text-[#00A859] flex items-center justify-center shrink-0">
-                        <ReceiptText className="w-4 h-4" />
-                      </div>
+                      <InstitutionLogo institution={tx.institution} className="w-9 h-9 shrink-0 shadow-xs" />
                       <div className="min-w-0">
                         <div className="text-sm font-semibold text-[#1A1F24] truncate">
                           {tx.receiverName}

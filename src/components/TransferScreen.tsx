@@ -154,21 +154,38 @@ export function TransferScreen({
               </div>
             </div>
 
-            <div className="divide-y divide-slate-100 flex-1 overflow-y-auto">
+            <div className="mb-2 px-1 flex items-center justify-between text-xs text-slate-500">
+              <span className="font-medium">
+                {method === 'bank' ? 'Pakistan Banks Directory' : 'Wallets & Microfinance'}
+              </span>
+              <span className="tabular-nums font-semibold text-[#00A859]">
+                {filteredInstitutions.length} available
+              </span>
+            </div>
+
+            <div className="divide-y divide-slate-100 flex-1 overflow-y-auto pr-1">
               {filteredInstitutions.map((inst) => (
                 <button
                   key={inst.name}
                   type="button"
                   onClick={() => onSelectInstitution(inst)}
-                  className="w-full py-3 px-2 flex items-center justify-between text-left hover:bg-slate-50 rounded-xl transition-colors group"
+                  className="w-full py-2.5 px-2 flex items-center justify-between text-left hover:bg-[#F3FAF5] rounded-2xl transition-all group active:scale-[0.99]"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <InstitutionLogo institution={inst} className="w-10 h-10" />
-                    <span className="text-[15px] font-semibold text-[#1A1F24] group-hover:text-[#00A859] transition-colors truncate">
-                      {inst.name}
-                    </span>
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <InstitutionLogo institution={inst} className="w-11 h-11 shadow-xs" />
+                    <div className="min-w-0">
+                      <div className="text-[14.5px] font-bold text-[#1A1F24] group-hover:text-[#00A859] transition-colors truncate">
+                        {inst.name}
+                      </div>
+                      <div className="text-[11.5px] text-slate-400 font-medium truncate">
+                        {inst.type === 'wallet' ? 'Mobile & Digital Wallet' : '1Link / Raast Connected'}
+                      </div>
+                    </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
+                  <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                    <span className="text-[11px] font-semibold text-[#00A859] opacity-0 group-hover:opacity-100 transition-opacity">Select</span>
+                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#00A859] group-hover:translate-x-0.5 transition-all" />
+                  </div>
                 </button>
               ))}
             </div>
@@ -178,21 +195,25 @@ export function TransferScreen({
           <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-4 pt-4 pb-8 flex flex-col min-h-0">
             {/* Selected Institution Banner if Bank/Wallet */}
             {institution && (
-              <div className="mb-4 p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E8DC] flex items-center justify-between">
-                <div className="flex items-center gap-3 min-w-0">
-                  <InstitutionLogo institution={institution} className="w-10 h-10" />
+              <div className="mb-4 p-3 rounded-2xl bg-gradient-to-r from-[#F4FBF6] to-white border border-[#CDEBD6] flex items-center justify-between shadow-xs">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <InstitutionLogo institution={institution} className="w-12 h-12 shadow-xs" />
                   <div className="min-w-0">
-                    <div className="text-[12px] font-medium text-[#5A6470]">Selected Destination</div>
-                    <div className="text-[15px] font-bold text-[#1A1F24] truncate">{institution.name}</div>
+                    <div className="text-[11.5px] font-semibold uppercase tracking-wider text-[#00A859]">
+                      Sending Destination
+                    </div>
+                    <div className="text-[15.5px] font-bold text-[#1A1F24] truncate">
+                      {institution.name}
+                    </div>
                   </div>
                 </div>
                 {isBankOrWallet && (
                   <button
                     type="button"
-                    onClick={() => onSelectInstitution({ ...institution, name: '' } as any)} // triggers picker reset in parent
-                    className="text-xs font-bold text-[#00A859] hover:underline px-2 py-1 shrink-0"
+                    onClick={() => onSelectInstitution({ ...institution, name: '' } as any)}
+                    className="text-xs font-bold text-[#00A859] hover:bg-[#E8F8EE] px-3 py-1.5 rounded-xl border border-[#00A859]/30 shrink-0 transition-colors"
                   >
-                    Change
+                    Change Bank
                   </button>
                 )}
               </div>

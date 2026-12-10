@@ -131,9 +131,10 @@ export function ReceiptScreen({ transaction, onBackToHome }: ReceiptScreenProps)
     ctx.fillStyle = '#1A1F24';
     ctx.font = 'bold 21px sans-serif';
     ctx.fillText('Sent to', 84, 490);
-    drawRow(534, 'Name', transaction.receiverName);
-    drawRow(578, 'Account Number', transaction.receiverAccount);
-    drawDivider(612);
+    drawRow(528, 'Bank / Destination', transaction.institution?.name || 'Bank Account');
+    drawRow(566, 'Name', transaction.receiverName);
+    drawRow(604, 'Account Number', transaction.receiverAccount);
+    drawDivider(632);
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#1A1F24';
@@ -201,8 +202,23 @@ export function ReceiptScreen({ transaction, onBackToHome }: ReceiptScreenProps)
 
           {/* Sent to */}
           <div>
-            <h2 className="text-[13px] font-bold text-[#1A1F24] mb-1.5">Sent to</h2>
+            <div className="flex items-center justify-between mb-1.5">
+              <h2 className="text-[13px] font-bold text-[#1A1F24]">Sent to</h2>
+              {transaction.institution && (
+                <div className="flex items-center gap-1 text-[11px] font-semibold text-[#00A859]">
+                  <InstitutionLogo institution={transaction.institution} className="w-3.5 h-3.5" />
+                  <span className="truncate max-w-[150px]">{transaction.institution.name}</span>
+                </div>
+              )}
+            </div>
             <div className="space-y-1.5 text-[13px]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#3B444E]">Destination Bank</span>
+                <span className="font-semibold text-[#1A1F24] text-right flex items-center gap-1.5">
+                  <InstitutionLogo institution={transaction.institution} className="w-4 h-4" />
+                  <span className="truncate max-w-[170px]">{transaction.institution?.name || 'Bank Transfer'}</span>
+                </span>
+              </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[#3B444E]">Name</span>
                 <span className="font-medium text-[#1A1F24] text-right">
@@ -285,13 +301,17 @@ export function ReceiptScreen({ transaction, onBackToHome }: ReceiptScreenProps)
             <div className="flex items-center gap-2">
               <span className="text-[12px] font-medium text-[#5A6470]">Paid via</span>
               <div className="flex items-center gap-1.5">
-                <InstitutionLogo institution={transaction.institution} className="w-4 h-4" />
+                <img
+                  src="/assets/aistudio/Refined_Charcoal_and_Green_E-Mark_4a68c0fa.webp"
+                  alt="Easypaisa"
+                  className="w-4 h-4 object-contain rounded-full"
+                />
                 <span className="text-[13px] font-extrabold tracking-tight text-[#1A1F24]">
-                  {transaction.institution?.name || 'Easypaisa'} <span className="text-[#00A859] font-semibold">wallet</span>
+                  Easypaisa <span className="text-[#00A859] font-semibold">wallet</span>
                 </span>
               </div>
             </div>
-            <span className="text-[10px] text-slate-400">Demo Prototype Receipt</span>
+            <span className="text-[10px] text-slate-400"></span>
           </div>
         </div>
       </div>

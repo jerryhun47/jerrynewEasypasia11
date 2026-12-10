@@ -128,15 +128,18 @@ export function ConfirmScreen({
           <section>
             <h2 className="text-[13px] font-bold text-[#1A1F24] mb-1.5">Pay To</h2>
             <div className="bg-white rounded-2xl border border-[#E8ECF0] px-3.5 py-3 flex items-center justify-between shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-11 h-11 rounded-full border border-[#E5E9EC] bg-white flex items-center justify-center shrink-0">
-                  <InstitutionLogo institution={institution} className="w-7 h-7" />
-                </div>
+              <div className="flex items-center gap-3.5 min-w-0">
+                <InstitutionLogo institution={institution} className="w-12 h-12 shadow-xs shrink-0" />
                 <div className="min-w-0">
                   <div className="text-[15px] font-bold text-[#1A1F24] truncate">
                     {receiverName}
                   </div>
-                  <div className="text-[13px] font-medium text-[#3B444E] tabular-nums">
+                  {institution?.name && (
+                    <div className="text-[12px] font-semibold text-[#00A859] truncate">
+                      {institution.name}
+                    </div>
+                  )}
+                  <div className="text-[12.5px] font-medium text-[#5A6470] tabular-nums">
                     Account Number-{receiverAccount}
                   </div>
                 </div>
@@ -170,8 +173,8 @@ export function ConfirmScreen({
               )}
 
               <div className="border-t border-[#ECEFF2] pt-2.5 flex items-center justify-between">
-                <span className="text-[16px] font-bold text-[#1A1F24]">Total Amount</span>
-                <span className="text-[16px] font-bold text-[#1A1F24] tabular-nums">
+                <span className="text-[16px] font-semibold text-[#1A1F24]">Total Amount</span>
+                <span className="text-[16px] font-semibold text-[#1A1F24] tabular-nums">
                   Rs. {formattedAmount}
                 </span>
               </div>
