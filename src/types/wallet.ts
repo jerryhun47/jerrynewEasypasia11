@@ -9,7 +9,7 @@ export type ScreenId =
 
 export type BottomTabId = 'home' | 'cards' | 'pay' | 'promotions' | 'pro';
 
-export type TransferMethod = 'paypak' | 'bank' | 'wallet' | 'raast' | 'cnic';
+export type TransferMethod = 'paypak' | 'bank' | 'wallet' | 'raast' | 'cnic' | 'qr';
 
 export type AccountInputMode = 'mobile' | 'digital';
 
@@ -25,7 +25,7 @@ export interface ContactFavourite {
 
 export interface InstitutionInfo {
   name: string;
-  type: 'bank' | 'wallet' | 'easypaisa' | 'raast' | 'cnic';
+  type: 'bank' | 'wallet' | 'easypaisa' | 'raast' | 'cnic' | 'qr';
   logoText?: string;
   logoBg?: string;
   logoColor?: string;

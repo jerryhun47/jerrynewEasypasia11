@@ -129,19 +129,33 @@ export function ConfirmScreen({
             <h2 className="text-[13px] font-bold text-[#1A1F24] mb-1.5">Pay To</h2>
             <div className="bg-white rounded-2xl border border-[#E8ECF0] px-3.5 py-3 flex items-center justify-between shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
               <div className="flex items-center gap-3.5 min-w-0">
-                <InstitutionLogo institution={institution} className="w-12 h-12 shadow-xs shrink-0" />
+                {institution?.type === 'qr' ? (
+                  <img src="/assets/aistudio/qr_scan_transparent.png" alt="QR" className="w-12 h-12 object-contain shrink-0" />
+                ) : (
+                  <InstitutionLogo institution={institution} className="w-12 h-12 shadow-xs shrink-0" />
+                )}
                 <div className="min-w-0">
                   <div className="text-[15px] font-bold text-[#1A1F24] truncate">
                     {receiverName}
                   </div>
-                  {institution?.name && (
-                    <div className="text-[12px] font-semibold text-[#00A859] truncate">
-                      {institution.name}
+                  {institution?.type === 'qr' ? (
+                    <div className="text-[12.5px] font-medium text-[#00A859]">
+                      Pay via QR Scanner
                     </div>
+                  ) : (
+                    <>
+                      {institution?.name && (
+                        <div className="text-[12px] font-semibold text-[#00A859] truncate">
+                          {institution.name}
+                        </div>
+                      )}
+                      {receiverAccount && (
+                        <div className="text-[12.5px] font-medium text-[#5A6470] tabular-nums">
+                          Account Number-{receiverAccount}
+                        </div>
+                      )}
+                    </>
                   )}
-                  <div className="text-[12.5px] font-medium text-[#5A6470] tabular-nums">
-                    Account Number-{receiverAccount}
-                  </div>
                 </div>
               </div>
 

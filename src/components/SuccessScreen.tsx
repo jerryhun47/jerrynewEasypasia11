@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Share2, FileText, Check } from 'lucide-react';
+import { Share2, FileText, Check, ScanLine } from 'lucide-react';
 import { PayPakLogoMark, InstitutionLogo, SuccessMedallion } from './PayPakIcons';
 import { TransactionRecord } from '../types/wallet';
 import { playSuccessChime } from '../utils/soundEffects';
@@ -145,16 +145,29 @@ export function SuccessScreen({
           Successfully Sent to
         </div>
 
-        <div className="mt-5 w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden p-0.5">
-          <InstitutionLogo institution={transaction.institution} className="w-15 h-15" />
-        </div>
+        {transaction.method === 'qr' ? (
+          <div className="mt-5 w-16 h-16 flex items-center justify-center">
+            <img
+              src="/assets/aistudio/qr_scan_transparent.png"
+              alt="QR Scan Icon"
+              className="w-16 h-16 object-contain select-none drop-shadow-[0_4px_12px_rgba(0,168,89,0.25)]"
+              draggable={false}
+            />
+          </div>
+        ) : (
+          <div className="mt-5 w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+            <InstitutionLogo institution={transaction.institution} className="w-15 h-15" />
+          </div>
+        )}
 
         <div className="mt-3 text-[18px] font-semibold text-[#1E242B]">
           {transaction.receiverName}
         </div>
-        <div className="mt-1 text-[15px] font-medium text-[#5A6470] tabular-nums">
-          {transaction.receiverAccount}
-        </div>
+        {transaction.receiverAccount && (
+          <div className="mt-1 text-[15px] font-medium text-[#5A6470] tabular-nums">
+            {transaction.receiverAccount}
+          </div>
+        )}
       </div>
 
       {/* Copied Toast */}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Share2, Download, Check } from 'lucide-react';
+import { Share2, Download, Check, ScanLine } from 'lucide-react';
 import { PayPakLogoMark, SuccessMedallion, InstitutionLogo } from './PayPakIcons';
 import { TransactionRecord } from '../types/wallet';
 
@@ -204,7 +204,12 @@ export function ReceiptScreen({ transaction, onBackToHome }: ReceiptScreenProps)
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <h2 className="text-[13px] font-bold text-[#1A1F24]">Sent to</h2>
-              {transaction.institution && (
+              {transaction.method === 'qr' ? (
+                <div className="flex items-center gap-1 text-[11px] font-semibold text-[#00A859]">
+                  <img src="/assets/aistudio/qr_scan_transparent.png" alt="QR" className="w-4 h-4 object-contain" />
+                  <span>Scan &amp; Pay QR</span>
+                </div>
+              ) : transaction.institution && (
                 <div className="flex items-center gap-1 text-[11px] font-semibold text-[#00A859]">
                   <InstitutionLogo institution={transaction.institution} className="w-3.5 h-3.5" />
                   <span className="truncate max-w-[150px]">{transaction.institution.name}</span>
@@ -212,25 +217,29 @@ export function ReceiptScreen({ transaction, onBackToHome }: ReceiptScreenProps)
               )}
             </div>
             <div className="space-y-1.5 text-[13px]">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[#3B444E]">Destination Bank</span>
-                <span className="font-semibold text-[#1A1F24] text-right flex items-center gap-1.5">
-                  <InstitutionLogo institution={transaction.institution} className="w-4 h-4" />
-                  <span className="truncate max-w-[170px]">{transaction.institution?.name || 'Bank Transfer'}</span>
-                </span>
-              </div>
+              {transaction.method !== 'qr' && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#3B444E]">Destination Bank</span>
+                  <span className="font-semibold text-[#1A1F24] text-right flex items-center gap-1.5">
+                    <InstitutionLogo institution={transaction.institution} className="w-4 h-4" />
+                    <span className="truncate max-w-[170px]">{transaction.institution?.name || 'Bank Transfer'}</span>
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[#3B444E]">Name</span>
                 <span className="font-medium text-[#1A1F24] text-right">
                   {transaction.receiverName}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[#3B444E]">Account Number</span>
-                <span className="font-medium text-[#1A1F24] tabular-nums text-right">
-                  {transaction.receiverAccount}
-                </span>
-              </div>
+              {transaction.receiverAccount && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#3B444E]">Account Number</span>
+                  <span className="font-medium text-[#1A1F24] tabular-nums text-right">
+                    {transaction.receiverAccount}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 

@@ -31,13 +31,14 @@ import {
   SeeAllTileIcon,
   InstitutionLogo,
 } from './PayPakIcons';
-import { BottomTabId, ContactFavourite, SenderProfile, TransactionRecord } from '../types/wallet';
+import { BottomTabId, ContactFavourite, SenderProfile, TransactionRecord, TransferMethod } from '../types/wallet';
 
 interface HomeScreenProps {
   balance: number;
   hideBalance: boolean;
   onToggleHideBalance: () => void;
   onOpenSendMoney: () => void;
+  onSelectMethod: (method: TransferMethod) => void;
   onAddFunds: (amount: number) => void;
   onQuickPayFavourite: (contact: ContactFavourite) => void;
   onSelectTransaction: (tx: TransactionRecord) => void;
@@ -61,6 +62,7 @@ export function HomeScreen({
   hideBalance,
   onToggleHideBalance,
   onOpenSendMoney,
+  onSelectMethod,
   onAddFunds,
   onQuickPayFavourite,
   onSelectTransaction,
@@ -537,10 +539,10 @@ export function HomeScreen({
               </p>
               <button
                 type="button"
-                onClick={onOpenSendMoney}
+                onClick={() => onSelectMethod('qr')}
                 className="w-full py-3 rounded-full bg-[#00A859] text-white font-semibold text-sm hover:bg-[#00944E] transition-colors"
               >
-                Transfer Now
+                Pay via QR
               </button>
             </div>
           </div>

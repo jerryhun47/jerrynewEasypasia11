@@ -1,5 +1,5 @@
 import React from 'react';
-import { Landmark, Wallet, IdCard } from 'lucide-react';
+import { Landmark, Wallet, IdCard, ScanLine } from 'lucide-react';
 import { PayPakLogoMark, RaastMethodIcon } from './PayPakIcons';
 import { TransferMethod } from '../types/wallet';
 
@@ -28,6 +28,15 @@ export function SendMoneySheet({ open, onClose, onSelectMethod }: SendMoneySheet
       id: 'bank',
       label: 'Bank',
       icon: <Landmark className="w-8 h-8 text-[#1F262D] stroke-[1.7]" />,
+    },
+    {
+      id: 'qr',
+      label: 'Pay QR',
+      icon: (
+        <div className="w-10 h-10 rounded-full bg-[#E8F9EF] flex items-center justify-center text-[#00A859] shadow-sm">
+          <ScanLine className="w-5 h-5 stroke-[1.8]" />
+        </div>
+      ),
     },
     {
       id: 'wallet',

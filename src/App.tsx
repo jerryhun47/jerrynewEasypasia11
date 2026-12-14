@@ -25,40 +25,40 @@ const INITIAL_BALANCE = 708.23;
 const DEFAULT_FAVOURITES: ContactFavourite[] = [
   {
     id: 'fav-1',
-    name: 'Samreen Bibi',
-    accountNumber: '03001234567',
-    initials: 'SB',
+    name: 'Ali Raza',
+    accountNumber: '03012345678',
+    initials: 'AR',
     avatarBg: '#F4F5F7',
     avatarText: '#1F262D',
   },
   {
     id: 'fav-2',
-    name: 'Ehsan Khan',
-    accountNumber: '03129876543',
-    initials: 'EK',
+    name: 'Fatima Noor',
+    accountNumber: '03123456789',
+    initials: 'FN',
     avatarBg: '#E3F6EA',
     avatarText: '#0A7A40',
   },
   {
     id: 'fav-3',
-    name: 'Muhammad Tahir',
-    accountNumber: '03155462965',
-    initials: 'MT',
+    name: 'Usman Tariq',
+    accountNumber: '03211223344',
+    initials: 'UT',
     avatarBg: '#F4F5F7',
     avatarText: '#1F262D',
   },
   {
     id: 'fav-4',
-    name: 'Ayesha Siddiqui',
-    accountNumber: '03334455667',
-    initials: 'AS',
+    name: 'Zainab Bibi',
+    accountNumber: '03335544332',
+    initials: 'ZB',
     avatarBg: '#FDF3D7',
     avatarText: '#7D5C12',
   },
 ];
 
 const DEFAULT_SENDER: SenderProfile = {
-  name: 'Muhammad Junaid',
+  name: '(Say thanks to jerry)',
   accountNumber: '03251720800',
   tier: 'Pro',
 };
@@ -175,6 +175,10 @@ export default function App() {
       name: 'Easypaisa',
       type: 'easypaisa' as const,
       imageUrl: '/assets/aistudio/Refined_Charcoal_and_Green_E-Mark_4a68c0fa.webp',
+    } : method === 'qr' ? {
+      name: 'Pay via QR',
+      type: 'qr' as const,
+      imageUrl: '/assets/aistudio/qr_scan_transparent.png',
     } : undefined;
 
     setDraft({
@@ -199,7 +203,7 @@ export default function App() {
     if (isNaN(amount) || amount <= 0 || amount > balance) return;
 
     const cleanName = draft.receiverName.trim() || (draft.institution?.name ? `${draft.institution.name} Recipient` : 'Valued Recipient');
-    const cleanAccount = draft.receiverAccount.trim() || '0300-1234567';
+    const cleanAccount = draft.method === 'qr' ? draft.receiverAccount.trim() : (draft.receiverAccount.trim() || '0300-1234567');
 
     if (
       saveAsFavourite &&
@@ -275,6 +279,7 @@ export default function App() {
               hideBalance={hideBalance}
               onToggleHideBalance={() => setHideBalance((v) => !v)}
               onOpenSendMoney={() => setSendSheetOpen(true)}
+              onSelectMethod={handleSelectMethod}
               onAddFunds={(amt) =>
                 setBalance((prev) => Number((prev + amt).toFixed(2)))
               }

@@ -108,14 +108,22 @@ export function EnterAmountScreen({
                 {receiverName ? `${receiverName}` : 'Receiver'}
               </span>
             </p>
-            {institution?.name && (
+            {institution?.type === 'qr' ? (
+              <div className="text-[12px] font-semibold text-[#00A859] mt-0.5">
+                Pay via QR Scanner
+              </div>
+            ) : institution?.name && (
               <div className="text-[12px] font-semibold text-[#00A859] flex items-center gap-1.5 mt-0.5 truncate">
                 <span>{institution.name}</span>
                 {receiverAccount && <span className="text-slate-400 font-normal">· {receiverAccount}</span>}
               </div>
             )}
           </div>
-          <InstitutionLogo institution={institution} className="w-12 h-12 shadow-xs shrink-0" />
+          {institution?.type === 'qr' ? (
+            <img src="/assets/aistudio/qr_scan_transparent.png" alt="QR" className="w-12 h-12 object-contain shrink-0" />
+          ) : (
+            <InstitutionLogo institution={institution} className="w-12 h-12 shadow-xs shrink-0" />
+          )}
         </div>
       </div>
 
@@ -123,7 +131,6 @@ export function EnterAmountScreen({
       <div className="flex-1 flex flex-col items-center justify-center px-5 py-4 min-h-0">
         <div className="flex items-baseline justify-center gap-1.5">
           <span className="text-[20px] font-bold text-[#1A1F24] -translate-y-4">Rs.</span>
-          <span className="h-12 w-[2px] bg-[#00A859] animate-caret self-center" />
           <span
             className={`text-[54px] leading-none font-bold tabular-nums tracking-tight ${
               amountStr ? 'text-[#1A1F24]' : 'text-[#8C95A0]'
@@ -131,6 +138,7 @@ export function EnterAmountScreen({
           >
             {amountStr || '0'}
           </span>
+          <span className="h-12 w-[2px] bg-[#00A859] animate-caret self-center ml-1" />
         </div>
 
         <div className="mt-5 flex items-center gap-2 text-[14px]">

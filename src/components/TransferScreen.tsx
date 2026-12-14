@@ -42,6 +42,7 @@ const METHOD_TITLES: Record<TransferMethod, string> = {
   wallet: 'Wallet Transfer',
   raast: 'Raast Transfer',
   cnic: 'CNIC Transfer',
+  qr: 'Scan & Pay QR',
 };
 
 export function TransferScreen({
@@ -219,89 +220,95 @@ export function TransferScreen({
               </div>
             )}
 
-            {/* Favourites Section */}
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-[14px] font-bold text-[#1A1F24]">
-                  My PayPak Favourites
-                </h2>
+            {/* Favourites Section (Hidden for QR) */}
+            {method !== 'qr' && (
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-[14px] font-bold text-[#1A1F24]">
+                    My PayPak Favourites
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => setShowAllFavs(true)}
+                    className="text-[13px] font-bold text-[#1A1F24] hover:text-[#00A859]"
+                  >
+                    See All
+                  </button>
+                </div>
+
+                <div className="flex items-start gap-4 overflow-x-auto no-scrollbar pb-2">
+                  {favourites.slice(0, 4).map((contact) => {
+                    const isSelected = receiverAccount === contact.accountNumber;
+                    return (
+                      <button
+                        key={contact.id}
+                        type="button"
+                        onClick={() => onSelectFavourite(contact)}
+                        className="flex flex-col items-center w-[74px] shrink-0 group"
+                      >
+                        <div
+                          className={`w-[54px] h-[54px] rounded-full flex items-center justify-center text-[16px] font-medium border transition-all ${
+                            isSelected
+                              ? 'border-2 border-[#00A859] ring-2 ring-[#00A859]/20'
+                              : 'border-[#E6E9ED] group-hover:border-[#00A859]/50'
+                          }`}
+                          style={{
+                            backgroundColor: contact.avatarBg,
+                            color: contact.avatarText,
+                          }}
+                        >
+                          {contact.initials}
+                        </div>
+                        <span className="mt-1.5 text-[12px] leading-tight font-medium text-[#1F262D] text-center line-clamp-2">
+                          {contact.name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Mobile No. / Digital Account No. Switch (Hidden for QR) */}
+            {method !== 'qr' && (
+              <div className="mt-5 p-1 rounded-xl border border-[#DFE4E8] bg-white grid grid-cols-2 gap-1 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setShowAllFavs(true)}
-                  className="text-[13px] font-bold text-[#1A1F24] hover:text-[#00A859]"
+                  onClick={() => onChangeInputMode('mobile')}
+                  className={`min-h-[40px] rounded-lg flex items-center justify-center gap-2 text-[13px] font-semibold transition-colors whitespace-nowrap px-2 ${
+                    inputMode === 'mobile'
+                      ? 'bg-[#C4EBD1] text-[#142019]'
+                      : 'text-[#3C4650] hover:bg-slate-50'
+                  }`}
                 >
-                  See All
+                  <User className="w-4 h-4 shrink-0" />
+                  <span>Mobile No.</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeInputMode('digital')}
+                  className={`min-h-[40px] rounded-lg flex items-center justify-center gap-2 text-[13px] font-semibold transition-colors whitespace-nowrap px-2 ${
+                    inputMode === 'digital'
+                      ? 'bg-[#C4EBD1] text-[#142019]'
+                      : 'text-[#3C4650] hover:bg-slate-50'
+                  }`}
+                >
+                  <CreditCard className="w-4 h-4 shrink-0" />
+                  <span>Digital Account No.</span>
                 </button>
               </div>
+            )}
 
-              <div className="flex items-start gap-4 overflow-x-auto no-scrollbar pb-2">
-                {favourites.slice(0, 4).map((contact) => {
-                  const isSelected = receiverAccount === contact.accountNumber;
-                  return (
-                    <button
-                      key={contact.id}
-                      type="button"
-                      onClick={() => onSelectFavourite(contact)}
-                      className="flex flex-col items-center w-[74px] shrink-0 group"
-                    >
-                      <div
-                        className={`w-[54px] h-[54px] rounded-full flex items-center justify-center text-[16px] font-medium border transition-all ${
-                          isSelected
-                            ? 'border-2 border-[#00A859] ring-2 ring-[#00A859]/20'
-                            : 'border-[#E6E9ED] group-hover:border-[#00A859]/50'
-                        }`}
-                        style={{
-                          backgroundColor: contact.avatarBg,
-                          color: contact.avatarText,
-                        }}
-                      >
-                        {contact.initials}
-                      </div>
-                      <span className="mt-1.5 text-[12px] leading-tight font-medium text-[#1F262D] text-center line-clamp-2">
-                        {contact.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Mobile No. / Digital Account No. Switch */}
-            <div className="mt-5 p-1 rounded-xl border border-[#DFE4E8] bg-white grid grid-cols-2 gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => onChangeInputMode('mobile')}
-                className={`min-h-[40px] rounded-lg flex items-center justify-center gap-2 text-[13px] font-semibold transition-colors whitespace-nowrap px-2 ${
-                  inputMode === 'mobile'
-                    ? 'bg-[#C4EBD1] text-[#142019]'
-                    : 'text-[#3C4650] hover:bg-slate-50'
-                }`}
-              >
-                <User className="w-4 h-4 shrink-0" />
-                <span>Mobile No.</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeInputMode('digital')}
-                className={`min-h-[40px] rounded-lg flex items-center justify-center gap-2 text-[13px] font-semibold transition-colors whitespace-nowrap px-2 ${
-                  inputMode === 'digital'
-                    ? 'bg-[#C4EBD1] text-[#142019]'
-                    : 'text-[#3C4650] hover:bg-slate-50'
-                }`}
-              >
-                <CreditCard className="w-4 h-4 shrink-0" />
-                <span>Digital Account No.</span>
-              </button>
-            </div>
-
-            {/* Receiver Account Number Input (Optional) */}
+            {/* Receiver Account Number & Name Inputs */}
             <div className="mt-4 space-y-3">
               <div>
                 <label
                   htmlFor="receiver-account"
                   className="block text-[12px] font-semibold text-[#5A6470] mb-1 ml-1"
                 >
-                  {inputMode === 'mobile'
+                  {method === 'qr'
+                    ? 'Receiver Number (Optional)'
+                    : inputMode === 'mobile'
                     ? 'Receiver Mobile / Account Number (Optional)'
                     : 'Digital Account / IBAN Number (Optional)'}
                 </label>
@@ -313,11 +320,7 @@ export function TransferScreen({
                     inputMode="tel"
                     value={receiverAccount}
                     onChange={(e) => onChangeReceiverAccount(e.target.value)}
-                    placeholder={
-                      inputMode === 'mobile'
-                        ? 'Enter Receiver Number (optional)'
-                        : 'Enter Account Number (optional)'
-                    }
+                    placeholder="Enter Number (optional)"
                     className="w-full bg-transparent text-[15px] text-[#1A1F24] placeholder-slate-400 focus:outline-none tabular-nums"
                   />
                   {receiverAccount && (
@@ -333,13 +336,13 @@ export function TransferScreen({
                 </div>
               </div>
 
-              {/* Receiver Name Input (Optional) */}
+              {/* Receiver Name Input */}
               <div>
                 <label
                   htmlFor="receiver-name"
                   className="block text-[12px] font-semibold text-[#5A6470] mb-1 ml-1"
                 >
-                  Receiver Name (Optional)
+                  {method === 'qr' ? 'Merchant / Receiver Name' : 'Receiver Name (Optional)'}
                 </label>
                 <div className="flex items-center gap-3 px-4 h-[50px] rounded-full border border-[#DCE1E7] bg-white focus-within:border-[#00A859] focus-within:ring-2 focus-within:ring-[#00A859]/15 transition-all">
                   <UserRound className="w-5 h-5 text-[#00A859] shrink-0" />
@@ -348,7 +351,7 @@ export function TransferScreen({
                     type="text"
                     value={receiverName}
                     onChange={(e) => onChangeReceiverName(e.target.value)}
-                    placeholder="Enter Receiver Name (optional)"
+                    placeholder={method === 'qr' ? 'e.g. SHAUKATKHANUMMEMORIALCANCERHOSPITAL' : 'Enter Receiver Name (optional)'}
                     className="w-full bg-transparent text-[15px] text-[#1A1F24] placeholder-slate-400 focus:outline-none"
                   />
                   {receiverName && (
