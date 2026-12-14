@@ -129,9 +129,9 @@ export function SuccessScreen({
             </div>
           ) : (
             <img
-              src="/assets/aistudio/success_coin_transparent.png"
+              src="/assets/aistudio/logo_background_removed_original_colors_388dc9c1.png"
               alt="Success Coin"
-              className="w-44 h-44 object-contain select-none animate-ticks-burst drop-shadow-[0_12px_28px_rgba(0,168,89,0.2)]"
+              className="w-52 h-52 object-contain select-none animate-ticks-burst drop-shadow-[0_12px_28px_rgba(0,168,89,0.2)] -mt-4"
               draggable={false}
             />
           )}

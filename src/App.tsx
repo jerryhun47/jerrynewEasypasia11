@@ -58,8 +58,8 @@ const DEFAULT_FAVOURITES: ContactFavourite[] = [
 ];
 
 const DEFAULT_SENDER: SenderProfile = {
-  name: '(Say thanks to jerry)',
-  accountNumber: '03251720800',
+  name: 'Say thanks to Jerry',
+  accountNumber: '',
   tier: 'Pro',
 };
 

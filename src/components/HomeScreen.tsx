@@ -78,7 +78,14 @@ export function HomeScreen({
   const [showAddFundsModal, setShowAddFundsModal] = useState(false);
   const [addAmountInput, setAddAmountInput] = useState('500');
   const [showNotifications, setShowNotifications] = useState(false);
-  const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('paypak_has_saved_account_v2');
+      return !saved;
+    } catch {
+      return true;
+    }
+  });
   const [profileNameDraft, setProfileNameDraft] = useState(senderProfile.name);
   const [profileAccountDraft, setProfileAccountDraft] = useState(senderProfile.accountNumber);
   const [activeServiceModal, setActiveServiceModal] = useState<QuickTile | null>(null);
@@ -764,6 +771,9 @@ export function HomeScreen({
                   onChange={(e) => setProfileNameDraft(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#00A859]"
                 />
+                <div className="mt-1 text-[11.5px] font-medium text-slate-500/60">
+                  Say thanks to Jerry
+                </div>
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">
@@ -773,19 +783,26 @@ export function HomeScreen({
                   type="text"
                   value={profileAccountDraft}
                   onChange={(e) => setProfileAccountDraft(e.target.value)}
+                  placeholder="enter your number"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm tabular-nums focus:outline-none focus:border-[#00A859]"
                 />
+                <div className="mt-1 text-[11.5px] font-medium text-slate-500/50">
+                  enter your number
+                </div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => {
-                if (profileNameDraft.trim() && profileAccountDraft.trim()) {
+                if (profileNameDraft.trim()) {
                   onUpdateSenderProfile({
                     ...senderProfile,
                     name: profileNameDraft.trim(),
                     accountNumber: profileAccountDraft.trim(),
                   });
+                  try {
+                    localStorage.setItem('paypak_has_saved_account_v2', 'true');
+                  } catch {}
                   setShowProfileModal(false);
                 }
               }}
